@@ -1,0 +1,13 @@
+build/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.obj
+*.o
+*.dll
+*.so
+*.dylib
+*.lib
+*.exp
+*.pdb

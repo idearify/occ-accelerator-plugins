@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "provider_id": "x.huawei.ascend",
+  "display_name": "Huawei Ascend Plug-In (CANN / AscendCL + HCCL)",
+  "abi_version": 1,
+  "library_path": "@ASCEND_PLUGIN_LIBRARY_PATH@",
+  "priority": 400,
+  "device_count_hint": 1,
+  "payload_formats": [
+    "x.huawei.ascend_c.v1",
+    "x.huawei.ascend_om.v1",
+    "occ.ir.v1"
+  ],
+  "extensions": [
+    { "name": "x.huawei.cann_acl", "version": 1, "tier": "EXT" },
+    { "name": "occ.ext.fp8_fp4", "version": 1, "tier": "EXP" },
+    { "name": "occ.ext.async_dma", "version": 1, "tier": "EXP" },
+    { "name": "occ.ext.collectives", "version": 1, "tier": "EXP" }
+  ],
+  "tables": [
+    { "name": "math.linalg.v1", "version": 1 },
+    { "name": "comm.collective.v1", "version": 1 }
+  ],
+  "metadata": {
+    "vendor_stack": "Huawei CANN / AscendCL (ascendcl.dll / libascendcl.so)",
+    "simulation_env": "OCC_ASCEND_SIM=1",
+    "license": "Apache-2.0"
+  }
+}

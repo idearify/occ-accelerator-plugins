@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "provider_id": "x.nvidia.cuda",
+  "display_name": "NVIDIA CUDA Plug-In (Driver API + PTX)",
+  "abi_version": 1,
+  "library_path": "@CUDA_PLUGIN_LIBRARY_PATH@",
+  "priority": 500,
+  "device_count_hint": 1,
+  "payload_formats": [
+    "x.nvidia.ptx.v1",
+    "occ.ir.v1"
+  ],
+  "extensions": [
+    { "name": "x.nvidia.cuda_ptx", "version": 1, "tier": "EXT" },
+    { "name": "occ.ext.fp8_fp4", "version": 1, "tier": "EXP" },
+    { "name": "occ.ext.async_dma", "version": 1, "tier": "EXP" },
+    { "name": "occ.ext.collectives", "version": 1, "tier": "EXP" }
+  ],
+  "tables": [
+    { "name": "math.linalg.v1", "version": 1 },
+    { "name": "comm.collective.v1", "version": 1 }
+  ],
+  "metadata": {
+    "vendor_stack": "CUDA Driver API (nvcuda.dll / libcuda.so.1)",
+    "simulation_env": "OCC_CUDA_SIM=1",
+    "license": "Apache-2.0"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "provider_id": "x.google.tpu",
+  "display_name": "Google TPU Plug-In (OpenXLA PJRT + StableHLO)",
+  "abi_version": 1,
+  "library_path": "@TPU_PLUGIN_LIBRARY_PATH@",
+  "priority": 450,
+  "device_count_hint": 1,
+  "payload_formats": [
+    "occ.stablehlo.v1",
+    "x.google.hlo.v1",
+    "occ.ir.v1"
+  ],
+  "extensions": [
+    { "name": "x.google.pjrt_stablehlo", "version": 1, "tier": "EXT" },
+    { "name": "occ.ext.fp8_fp4", "version": 1, "tier": "EXP" },
+    { "name": "occ.ext.collectives", "version": 1, "tier": "EXP" }
+  ],
+  "tables": [
+    { "name": "math.linalg.v1", "version": 1 },
+    { "name": "comm.collective.v1", "version": 1 }
+  ],
+  "metadata": {
+    "vendor_stack": "OpenXLA PJRT C API (libtpu.so / pjrt_c_api_tpu.dll)",
+    "simulation_env": "OCC_TPU_SIM=1",
+    "license": "Apache-2.0"
+  }
+}
